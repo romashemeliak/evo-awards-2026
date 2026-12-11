@@ -204,14 +204,12 @@ $('#period').textContent=D.period;$('#period2').textContent=D.period;$('#prev').
 /* tiles */
 const TILES=[
  ['profit','Профіт',v=>'$'+kfmt(v),'hero'],
- ['roi','ROI за рік',v=>v.toFixed(1)+'<small>%</small>'],
- ['tourneys','Турнірів зіграно',v=>kfmt(v)],
  ['players','Гравців зараз у складі',v=>nf(v)],
- ['abi','Середній бай-ін',v=>'$'+v.toFixed(1)],
- ['cash10k','Виграшів від $10000',v=>nf(v)],
- ['cash50k','Виграшів від $50000',v=>nf(v)],
+ ['tourneys','Турнірів зіграно',v=>kfmt(v)],
+ ['roi','ROI за рік',v=>v.toFixed(1)+'<small>%</small>'],
+ ['abi','ABI',v=>'$'+v.toFixed(1)],
+ ['cash10k','Заносів від $10000',v=>nf(v)],
  ['finals','Фінальних столів',v=>nf(v)],
- ['hands','Рук зіграно',v=>kfmt(v)],
 ];
 function tiles(k){
   const c=D.kpi[k].cur,p=D.kpi[k].prev;
