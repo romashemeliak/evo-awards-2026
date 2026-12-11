@@ -212,6 +212,18 @@ a.mile:hover h3{color:var(--acc)}
 .results-slot .rs-lead{margin-top:8px;color:var(--muted);font-size:14px}
 .results-slot .rs-list{margin:14px 0 0;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.5}
 .results-slot .rs-list b{color:var(--text)}
+.rs-races{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:860px){.rs-races{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.rs-races{grid-template-columns:1fr}}
+.race{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.race b{display:block;font:700 14px/1.3 Unbounded,sans-serif;color:var(--text)}
+.race ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.race li{display:grid;grid-template-columns:16px 64px 1fr 28px;align-items:center;gap:8px;font-size:13px}
+.race .rk{color:var(--muted);font-weight:700;text-align:right}
+.race .mask{font-size:9px;letter-spacing:1px;color:var(--muted);opacity:.55;filter:blur(.6px);user-select:none}
+.race .rbar{height:8px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}
+.race .rbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--acc),rgba(217,164,65,.55))}
+.race li:first-child .rbar i{background:var(--acc)}
+.race .rv{font-weight:700;text-align:right;color:var(--text)}
 @media(max-width:600px){.poll-head{grid-template-columns:1fr auto auto}.poll-head .idx{display:none}.poll-head .meta .dl{display:none}}
 
 /* program */
@@ -464,16 +476,12 @@ footer a:hover{color:var(--text)}
 .period-badge .cal{width:18px;height:18px;color:var(--acc);flex:none}
 .main-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .main-grid.big{grid-template-columns:repeat(4,1fr)}
-.year-wip{display:flex;align-items:center;gap:24px;margin-top:32px;max-width:760px;padding:24px 28px;border-radius:var(--r-panel,20px);border:1px dashed rgba(217,164,65,.45);background:rgba(217,164,65,.05)}
-.year-wip b{display:block;font:700 18px/1.25 Unbounded,sans-serif;color:var(--acc)}
-.year-wip p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--muted)}
-@media(max-width:560px){.year-wip{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}}
-.year-gears{display:flex;align-items:center;gap:4px;flex:none;color:var(--acc)}
-.year-gears svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
-.year-gears .g1{width:40px;height:40px;animation:spin 6s linear infinite}
-.year-gears .g2{width:28px;height:28px;margin:18px 0 0 -8px;animation:spin 4s linear infinite reverse}
-.year-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
-.ystat{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border-radius:16px;border:1px dashed rgba(217,164,65,.35);background:rgba(255,255,255,.02)}
+.year-lead{margin-top:18px;max-width:720px;color:var(--muted);font-size:clamp(15px,1.4vw,17px);line-height:1.6}
+.year-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+@media(max-width:860px){.year-grid{grid-template-columns:repeat(2,1fr)}}
+.ystat{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:16px;border:1px solid rgba(217,164,65,.3);background:linear-gradient(160deg,rgba(217,164,65,.08),rgba(255,255,255,.02))}
+.ystat .yval{font:800 clamp(24px,2.6vw,34px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ystat .ydesc{font-size:13px;color:var(--muted)}
 .ylab{font:700 16px/1.2 Unbounded,sans-serif}
 .yval{display:flex;align-items:center;gap:8px;font:700 14px/1 Manrope,sans-serif;color:var(--acc);letter-spacing:.04em}
 .yval svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;animation:spin 5s linear infinite}
@@ -682,14 +690,16 @@ footer a:hover{color:var(--text)}
 
 <section id="year">
   <div class="wrap">
-    <div class="kicker">12 грудня</div>
+    <div class="kicker">Рік EVO 2026 · 1 грудня 2025 — 30 листопада 2026</div>
     <h2>Підсумки року<br>в цифрах</h2>
-    <div class="year-wip">
-      <div class="year-gears" aria-hidden="true"><svg class="g1" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
-      <div><b>Відкриється 12 грудня</b>
-        <p>Цифри за Рік EVO 2026 зараз рахуються: рік завершується 30 листопада, після цього дані перевіряються. Повна статистика з'явиться тут 12 грудня.</p></div>
+    <p class="year-lead">Що зіграли EVO і REVO за рік: профіт і ABI по місяцях, рух по рангах і етапах, заноси кожного місяця і ще трішки цифр. Дані — SharkScope, самарі GG і руки в базі школи.</p>
+    <div class="year-grid">
+      <div class="ystat"><span class="yval">$4.71 млн</span><span class="ydesc">профіт EVO за рік</span></div>
+      <div class="ystat"><span class="yval">435 тис.</span><span class="ydesc">турнірів зіграли гравці EVO</span></div>
+      <div class="ystat"><span class="yval">47.77 млн</span><span class="ydesc">рук за столами EVO</span></div>
+      <div class="ystat"><span class="yval">+178</span><span class="ydesc">рангів разом здобуто</span></div>
     </div>
-    <div class="year-grid" id="year-grid" hidden></div>   <!-- метрики приховані до появи даних -->
+    <div class="poll-actions" style="margin-top:22px"><a class="btn" href="year.html">Відкрити підсумки року →</a></div>
   </div>
 </section>
 
@@ -795,7 +805,10 @@ const POLLS = [
     form:[ { id:'nominees', type:'nominate', optional:false, title:'Кого висуваєш', hint:'Можна заповнити лише ті номінації, де маєш кандидата. Блог і Фолд року — посиланням на допис на нашому Discord-сервері, решта — вибором людини зі списку.', items:'INFORMAL' } ] },
   { id:'final', opens:'2026-11-24', closes:'2026-11-30', title:'Ком\'юніті голосування', engine:'own', bets:true,
     text:'Обираємо переможців ком\'юніті номінацій серед претендентів шортлисту — і ставимо фішки на тих, хто переможе.',
-    asks:['Переможець у кожній номінації'] },
+    asks:['Переможець у кожній номінації'],
+    results:`<h4>Підсумки</h4>
+      <p class="rs-lead">64 учасники проголосували в кожній із шести номінацій. Переможців оголосимо на ефірі 22 грудня, а поки — як розподілилися голоси між п'ятьма претендентами кожної номінації. Ніки приховані до ефіру.</p>
+      <div class="rs-races"><div class="race"><b>Найкращий блог</b><ol><li><span class="rk">1</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:100%"></i></span><span class="rv">25</span></li><li><span class="rk">2</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:52%"></i></span><span class="rv">13</span></li><li><span class="rk">3</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:24%"></i></span><span class="rv">6</span></li><li><span class="rk">4</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:12%"></i></span><span class="rv">3</span></li><li><span class="rk">5</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:8%"></i></span><span class="rv">2</span></li></ol></div><div class="race"><b>Серце EVO</b><ol><li><span class="rk">1</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:100%"></i></span><span class="rv">20</span></li><li><span class="rk">2</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:85%"></i></span><span class="rv">17</span></li><li><span class="rk">3</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:55%"></i></span><span class="rv">11</span></li><li><span class="rk">4</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:30%"></i></span><span class="rv">6</span></li><li><span class="rk">5</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:10%"></i></span><span class="rv">2</span></li></ol></div><div class="race"><b>Харизма EVO</b><ol><li><span class="rk">1</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:100%"></i></span><span class="rv">22</span></li><li><span class="rk">2</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:55%"></i></span><span class="rv">12</span></li><li><span class="rk">3</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:50%"></i></span><span class="rv">11</span></li><li><span class="rk">4</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:14%"></i></span><span class="rv">3</span></li><li><span class="rk">5</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:9%"></i></span><span class="rv">2</span></li></ol></div><div class="race"><b>Тренер року</b><ol><li><span class="rk">1</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:100%"></i></span><span class="rv">19</span></li><li><span class="rk">2</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:42%"></i></span><span class="rv">8</span></li><li><span class="rk">3</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:32%"></i></span><span class="rv">6</span></li><li><span class="rk">4</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:26%"></i></span><span class="rv">5</span></li><li><span class="rk">5</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:16%"></i></span><span class="rv">3</span></li></ol></div><div class="race"><b>Фолд року</b><ol><li><span class="rk">1</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:100%"></i></span><span class="rv">14</span></li><li><span class="rk">2</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:71%"></i></span><span class="rv">10</span></li><li><span class="rk">3</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:43%"></i></span><span class="rv">6</span></li><li><span class="rk">4</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:43%"></i></span><span class="rv">6</span></li><li><span class="rk">5</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:7%"></i></span><span class="rv">1</span></li></ol></div><div class="race"><b>EVO GOTY</b><ol><li><span class="rk">1</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:100%"></i></span><span class="rv">19</span></li><li><span class="rk">2</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:63%"></i></span><span class="rv">12</span></li><li><span class="rk">3</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:47%"></i></span><span class="rv">9</span></li><li><span class="rk">4</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:32%"></i></span><span class="rv">6</span></li><li><span class="rk">5</span><span class="mask" aria-label="нік прихований до ефіру">●●●●●●</span><span class="rbar"><i style="width:16%"></i></span><span class="rv">3</span></li></ol></div></div>` },
 ];
 
 /* Три ключові блоки ефіру — без таймінгу. */
@@ -1066,11 +1079,6 @@ $('#legend').innerHTML = `<article class="legend">
 </article>`;
 $('#serious').append(...SERIOUS.filter(n => n.show).map(nomCard));
 /* Шосте місце поки порожнє — під номінацію, яку ще оберуть. */
-/* «Підсумки року в цифрах»: поки дані рахуються — лише назви метрик. */
-const YEAR_STATS = [['Турніри', 'зіграно за рік'], ['Роздачі', 'за столами'], ['Години', 'за грою'], ['Нокаути', 'вибито суперників'],
-  ['Рангапи', 'підвищень рангу'], ['REVO → EVO', 'переходів у основний склад'], ['Гравці', 'у складі EVO'], ['Найбільший виграш', 'за один турнір']];
-$('#year-grid').innerHTML = YEAR_STATS.map(([t, d]) => `<div class="ystat"><span class="ylab">${esc(t)}</span>
-  <span class="yval"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Calculating…</span><span class="ydesc">${esc(d)}</span></div>`).join('');
 $('#community').append(...COMMUNITY.map(nomCard));   // шоста (EVO GOTY) визначена опитуванням «Нагорода і формат» — картка «Ваші ідеї» більше не потрібна
 $('#fixed').append(...FIXED.map(nomCard), nomCard({ name:'Додаткові номінації', icon:'bars', for:`${STAT_MORE.length} номінацій за даними року`,
   pop:`<ul class="pop-list">${STAT_MORE.map(n => `<li><b>${esc(n.name)}</b> — ${esc(n.text)}</li>`).join('')}</ul>` }));
