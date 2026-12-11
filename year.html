@@ -152,7 +152,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px soli
   <h2>Профіт по місяцях</h2></div><div class="seg small" role="tablist" data-block="months"><button role="tab" aria-selected="true" data-k="evo">EVO</button><button role="tab" data-k="revo">REVO</button></div></div>
   <div class="grid2">
     <div class="panel wide"><h3 id="months-h3">Профіт по місяцях</h3><div class="sub">ROI, ABI, турніри — по наведенню</div><div class="mchart" id="ch-months"></div><div class="mchart-x"></div></div>
-    <div class="panel wide"><h3 id="abi-h3">Середній бай-ін по місяцях</h3><div class="mchart abi" id="ch-abi"></div><div class="mchart-x"></div></div>
+    <div class="panel wide"><h3 id="abi-h3">ABI по місяцях</h3><div class="mchart abi" id="ch-abi"></div><div class="mchart-x"></div></div>
   </div>
 </div></section>
 
@@ -246,7 +246,7 @@ function months(k){
   const amax=Math.max(...M.map(x=>x.abi)),amin=Math.min(...M.map(x=>x.abi));
   const step=amax>=20?10:1,abase=Math.max(0,Math.floor((amin-(amax-amin))/step)*step);  // шкала не від нуля, щоб було видно динаміку
   $('#ch-abi').innerHTML=M.map(x=>`<div class="mcol"><div class="top">$${x.abi.toFixed(1)}</div><div class="b" style="height:${Math.max(3,(x.abi-abase)/(amax-abase)*100)}%"></div><div class="lab">${mlabel(x.m)}</div></div>`).join('');
-  $('#abi-h3').textContent=`Середній бай-ін ${name} по місяцях`;
+  $('#abi-h3').textContent=`ABI ${name} по місяцях`;
 }
 
 /* growth */
