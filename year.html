@@ -251,7 +251,7 @@ function months(k){
 
 /* growth */
 const mv=D.moves;
-$('#mv-revo').innerHTML=`<div class="big">${mv.from0}</div><div><b>гравців REVO перейшли в EVO</b> за рік</div>`;
+$('#mv-revo').innerHTML=`<div class="big">${D.revo_to_evo}</div><div><b>гравців REVO перейшли в EVO</b> за рік</div>`;
 $('#mv-stage').innerHTML=`<tr><th>Етап на старті</th><th>Гравців</th><th>Підняли ранг</th><th>На етап вище</th><th>Рангів у середньому</th><th>Рангапів</th></tr>`+mv.by_stage.filter(x=>x.stage!=='0').map(x=>`<tr><td><span class="stage-tag">${x.stage}</span></td><td>${x.n}</td><td><b>${x.rank_up}%</b></td><td>${x.stage_up}%</td><td>+${x.avg_gain}</td><td>${x.rankups}</td></tr>`).join('');
 /* stages */
 const S=D.stages.filter(s=>s.stage!=='0'&&s.stage!=='V');
