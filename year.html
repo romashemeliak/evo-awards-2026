@@ -276,11 +276,11 @@ function facts(k){const F=D.facts[k],all=D.kpi[k].cur,best=F.fields.reduce((a,b)
 $('#fact-cards').innerHTML=[
  [F.wins1k,F.wins5k?`перемог у турнірах з AFS від 1000, із них <b>${F.wins5k}</b> — з AFS від 5000.`:`перемог у турнірах з AFS від 1000.`],
  [F.sunday.share_prize+'%',`усіх виграшів року — в <b>неділю</b>, при ${F.sunday.share_n}% турнірів.`],
- [best.roi+'%',`ROI у турнірах з AFS <b>${esc(best.f)}</b> — найвищий серед усіх розмірів поля. Це ${best.share}% гри команди.`],
+ [best.roi+'%',`ROI у турнірах з AFS <b>${esc(best.f)}</b>. Це ${best.share}% гри команди.`],
  F.players10k>0?[F.players10k,`гравців зробили за рік хоча б один виграш від <b>$10000</b>.`]:[F.players1k,`гравців зробили за рік хоча б один виграш від <b>$1000</b>.`],
  [nf(all.cash1k),`заносів від <b>$1000</b> за рік — у середньому ${Math.round(all.cash1k/12)} на місяць.`],
- [F.busiest_day.n,`турнірів за один день — <b>${F.busiest_day.d}</b>, найактивніший день команди.`],
- [money(F.best_day.profit),`профіту за один день — <b>${F.best_day.d}</b>, найприбутковіший день команди.`],
+ [F.busiest_day.n,`турнірів за один день — <b>${F.busiest_day.d}</b>.`],
+ [money(F.best_day.profit),`профіту за один день — <b>${F.best_day.d}</b>.`],
  [F.sunday.roi+'%',`ROI <b>недільної</b> гри — проти ${F.sunday.roi_other}% в інші дні тижня.`],
 ].map(([b,p])=>`<div class="fact"><div class="big">${b}</div><p>${p}</p></div>`).join('');}
 
