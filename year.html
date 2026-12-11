@@ -209,11 +209,12 @@ const TILES=[
  ['roi','ROI за рік',v=>v.toFixed(1)+'<small>%</small>'],
  ['abi','ABI',v=>'$'+v.toFixed(1)],
  ['cash10k','Заносів від $10000',v=>nf(v)],
+ ['cash1k','Заносів від $1000',v=>nf(v)],   // лише там, де заносів від $10000 немає (REVO)
  ['finals','Фінальних столів',v=>nf(v)],
 ];
 function tiles(k){
   const c=D.kpi[k].cur,p=D.kpi[k].prev;
-  $('#tiles').innerHTML=TILES.filter(t=>c[t[0]]!=null&&!(t[0].startsWith('cash')&&c[t[0]]===0)).map(([key,lbl,f,hero])=>{
+  $('#tiles').innerHTML=TILES.filter(t=>c[t[0]]!=null&&!(t[0].startsWith('cash')&&c[t[0]]===0)&&!(t[0]==='cash1k'&&c.cash10k>0)).map(([key,lbl,f,hero])=>{
     let d='';
     if(p[key]!=null&&p[key]>0&&c[key]>p[key]){
       const pct=(c[key]/p[key]-1)*100;
