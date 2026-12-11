@@ -114,9 +114,10 @@ table.t tr:last-child td{border-bottom:0}
 .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
 .revo-line{display:flex;align-items:center;gap:18px;font-size:15px;color:var(--muted);line-height:1.5}.revo-line b{color:var(--text)}
 .mini.three{grid-template-columns:repeat(3,1fr)}
-.gbars{display:grid;gap:12px;margin-top:16px}.grow{display:grid;grid-template-columns:44px 1fr 56px;align-items:center;gap:12px}
+.gbars{display:grid;gap:12px;margin-top:16px}.grow{display:grid;grid-template-columns:44px 1fr 110px;align-items:center;gap:12px}
 .grow .gtrack{height:14px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden}.grow .gtrack i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--acc),#edc264)}
-.grow b{font:800 18px/1 Unbounded,sans-serif;color:var(--acc);text-align:right;font-variant-numeric:tabular-nums}
+.grow b{font:800 18px/1 Unbounded,sans-serif;color:var(--acc);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.grow b small{font:600 12px/1 Manrope,sans-serif;color:var(--muted)}
+@media(max-width:560px){.grow{grid-template-columns:40px 1fr 96px;gap:8px}.grow b{font-size:16px}}
 
 .revo-line .big{font:900 clamp(30px,3vw,40px)/1 Unbounded,sans-serif;color:var(--acc);flex:none}
 .mini .tile{min-height:0;padding:16px}
@@ -168,7 +169,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px soli
   <h2>Рік в Evo: як росли гравці</h2>
   <div class="mini three" id="gr-tiles"></div>
   <div class="grid2">
-    <div class="panel wide"><h3>Ріст залежить від етапу</h3><div class="sub">Рангів піднято за рік у середньому на гравця, за етапом на старті року</div><div class="gbars" id="gr-bars"></div></div>
+    <div class="panel wide"><h3>Ріст залежить від етапу</h3><div class="gbars" id="gr-bars"></div></div>
     <div class="panel wide revo-line" id="mv-revo"></div>
   </div>
 </div></section>
@@ -264,7 +265,7 @@ const G=D.growth;
 $('#gr-tiles').innerHTML=[[G.up_any_pct+'%','гравців отримали рангап за рік'],[G.up_events_avg.toString().replace('.',','),'рангапи на гравця в середньому'],[G.stage_up_pct+'%','перейшли на етап вище']]
   .map(([v,l])=>`<div class="tile"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join('');
 const gmax=Math.max(...G.by_stage.map(x=>x.ranks));
-$('#gr-bars').innerHTML=G.by_stage.map(x=>`<div class="grow"><span class="stage-tag">${x.stage}</span><div class="gtrack"><i style="width:${Math.max(6,x.ranks/gmax*100)}%"></i></div><b>+${x.ranks.toFixed(1)}</b></div>`).join('');
+$('#gr-bars').innerHTML=G.by_stage.map(x=>`<div class="grow"><span class="stage-tag">${x.stage}</span><div class="gtrack"><i style="width:${Math.max(6,x.ranks/gmax*100)}%"></i></div><b>+${x.ranks.toFixed(1)} <small>ранга</small></b></div>`).join('');
 /* stages */
 const S=D.stages.filter(s=>s.stage!=='0'&&s.stage!=='V');
 $('#stage-table').innerHTML=`<tr><th>Етап</th><th>Частка турнірів</th><th>ABI</th><th>ROI</th><th>Заносів від $1000</th></tr>`+S.map(s=>`<tr><td><span class="stage-tag">${s.stage}</span></td><td>${s.share}%</td><td>$${Math.round(s.abi)}</td><td><b>${s.roi}%</b></td><td>${s.c1k}</td></tr>`).join('');
