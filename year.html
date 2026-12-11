@@ -259,7 +259,7 @@ function months(k){
 
 /* growth */
 const mv=D.moves;
-$('#mv-revo').innerHTML=`<div class="big">${D.revo_to_evo}</div><div><b>гравців REVO перейшли в EVO</b> за рік</div>`;
+$('#mv-revo').innerHTML=`<div class="big">${D.revo_to_evo}</div><div><b>гравців REVO перейшли в EVO</b> за цей рік</div>`;
 const G=D.growth;
 $('#gr-tiles').innerHTML=[[G.up_any_pct+'%','гравців отримали рангап за рік'],[G.up_events_avg.toString().replace('.',','),'рангапи на гравця в середньому'],[G.stage_up_pct+'%','перейшли на етап вище']]
   .map(([v,l])=>`<div class="tile"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join('');
