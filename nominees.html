@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Претенденти · EVO Awards 2026</title>
-<meta name="description" content="EVO Awards 2026 — претенденти: ранг, дистанція за рік, найбільший занос і цікавий факт кожного гравця.">
+<title>Картки гравців · EVO Awards 2026</title>
+<meta name="description" content="EVO Awards 2026 — картки гравців: ранг, дистанція за рік, найбільший занос і цікавий факт кожного гравця.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -191,11 +191,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 
 <div class="wrap"><header class="top">
   <div class="kicker">Звітний період 2026</div>
-  <h1>Претенденти</h1>
+  <h1>Картки гравців</h1>
   <p class="lead" id="lead"></p>
 </header>
   <section class="sl" id="sl" aria-labelledby="sl-h"></section>
-  <h2 class="all-h" id="all-h">Усі претенденти</h2>
+  <h2 class="all-h" id="all-h">Гравці та команда</h2>
 </div>
 
 <div class="bar"><div class="wrap">
@@ -364,8 +364,8 @@ function renderShort() {
   // згортання: за замовчуванням розгорнуто; вибір гравця пам'ятається
   let open = true; try { const v = localStorage.getItem('evo_sl_open'); if (v !== null) open = v === '1'; } catch (e) {}
   $('#sl').classList.toggle('closed', !open);
-  $('#sl').innerHTML = `<div class="sl-head"><div><h2 id="sl-h">Шортлист</h2>
-      <p>${any ? 'П\'ятеро претендентів у кожній ком\'юніті номінації за підсумками Nomination Week. Хто вони, що зробили цього року і за що їх висунули.'
+  $('#sl').innerHTML = `<div class="sl-head"><div><h2 id="sl-h">Претенденти номінацій</h2>
+      <p>${any ? 'П\'ятеро претендентів у кожній ком\'юніті номінації за підсумками Nomination Week — саме за них ішло ком\'юніті голосування. Хто вони, що зробили цього року і за що їх висунули. Переможців оголосимо на ефірі 22 грудня.'
         : 'Претендентів висувають учасники на Nomination Week, 16–22 листопада. Після неї шортлист кожної номінації з\'явиться тут.'}</p></div>
       <button type="button" class="sl-tog" aria-controls="sl" aria-expanded="${open}"><span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></div>
     ${DEMO ? '<div class="sl-demo"><b>Приклад</b>Претенденти тут вигадані — це лише вигляд блоку. Справжній шортлист з\'явиться після Nomination Week.</div>' : ''}
@@ -428,12 +428,12 @@ async function loadData() {
 const loadCards = () => fetch('shortlist.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
 Promise.all([loadData(), loadCards()]).then(([d, cards]) => { if (!d) return gate();
   CARDS = cards || {};
-  if ((new URLSearchParams(location.search).has('mock') || window.DEV_PREVIEW) && !(d.shortlists || []).length) d.shortlists = Object.entries(CARDS).map(([name, l]) => ({ name, nominees: l.map(o => o.option) }));
+  if (!(d.shortlists || []).length && Object.keys(CARDS).length) d.shortlists = Object.entries(CARDS).map(([name, l]) => ({ name, nominees: l.map(o => o.option) }));   // шортлист — із shortlist.json (у базі списків немає)
   document.body.classList.remove('locked');
   const hide = new Set((d.hidePlayers || []).map(low));
   ALL = (d.players || []).filter(p => !hide.has(low(p.nick))); STAFF = d.staff || []; SHORT = d.shortlists || [];
   COACHES = new Set((d.coaches || []).map(low)); NAMES = d.names || {};
-  $('#lead').textContent = `Усі активні гравці EVO і REVO, тренери та адмінсклад із результатами за рік. Будь-кого з них можна висунути в ком'юніті номінаціях.`;
+  $('#lead').textContent = `Усі гравці EVO і REVO, тренери та адмінсклад із результатами за рік: ранг, дистанція, найбільший занос і цікавий факт.`;
   renderShort();
   // перехід з форми голосування: #sl-N з'являється лише після рендеру, тому скролимо вручну
   if (/^#sl-\d+$/.test(location.hash)) { const t = document.querySelector(location.hash); if (t) { t.open = true; setTimeout(() => t.scrollIntoView({ block: 'start' }), 50); } }

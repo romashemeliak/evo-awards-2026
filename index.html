@@ -612,7 +612,7 @@ footer a:hover{color:var(--text)}
       <li><a href="#vote">Голосування</a></li>
       <!-- <li><a href="#program">Програма</a></li>  тимчасово прибрано разом із блоком -->
       <li><a href="#nominations">Номінації</a></li>
-      <li><a href="#nominees">Претенденти</a></li>
+      <li><a href="#nominees">Картки гравців</a></li>
       <li><a href="#year">Підсумки</a></li>
       <li><a href="#rules">Ставки</a></li>
     </ul>
@@ -683,7 +683,7 @@ footer a:hover{color:var(--text)}
 <section id="nominees" style="background:var(--bg-2)">
   <div class="wrap">
     <div class="kicker">Звітний період 2026</div>
-    <h2>Претенденти</h2>
+    <h2>Картки гравців</h2>
     <div id="nominees-body"></div>
   </div>
 </section>
@@ -707,16 +707,16 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="kicker">Ставки</div>
     <h2>Як працюють<br>ставки</h2>
-    <p class="lead">Фішки — гра поверх голосування: вгадай переможців і збери найбільше фішок. На голосування вони не впливають.</p>
+    <p class="lead">Фішки — гра поверх голосування: учасники вгадували переможців, щоб зібрати найбільше фішок. На голосування вони не впливали. Ставки зроблені — лишилося дочекатися ефіру.</p>
     <div class="steps">
-      <div class="step"><i>01</i><b>Фішки</b><p>Кожен учасник отримує 1&nbsp;000 фішок для ставок у ком'юніті голосуванні.</p></div>
-      <div class="step"><i>02</i><b>Ставка</b><p>Розподіляєш фішки між номінаціями та претендентами.</p></div>
-      <div class="step"><i>03</i><b>Розподіл</b><p>Фішки номінації діляться між тими, хто вгадав переможця, пропорційно ставкам. Ніхто не вгадав — ставки повертаються.</p></div>
-      <div class="step"><i>04</i><b>Підсумки</b><p>На ефірі оголошуються переможці, виграші надходять на баланс, з'являється лідерборд.</p></div>
+      <div class="step"><i>01</i><b>Фішки</b><p>Кожен учасник отримав 1000 фішок для ставок у ком'юніті голосуванні.</p></div>
+      <div class="step"><i>02</i><b>Ставка</b><p>Фішки розподілені між номінаціями та претендентами. Ставки зафіксовані.</p></div>
+      <div class="step"><i>03</i><b>Розподіл</b><p>Фішки номінації поділяться між тими, хто вгадав переможця, пропорційно ставкам. Якщо не вгадав ніхто — ставки повернуться.</p></div>
+      <div class="step"><i>04</i><b>Підсумки</b><p>22 грудня на ефірі оголосимо переможців, виграші надійдуть на баланс, з'явиться лідерборд.</p></div>
     </div>
     <div class="bet-notes">
-      <div class="bet-note"><b>Приклад</b><p>У номінації поставили 10&nbsp;000 фішок, з них 2&nbsp;000 — на переможця. Ти поставив на нього 200 — отримаєш 200 / 2&nbsp;000 × 10&nbsp;000 = <strong>1&nbsp;000 фішок</strong>.</p></div>
-      <div class="bet-note"><b>Lucky Gambler</b><p>Ставити можуть усі: гравці, адміни, тренери й друзі школи. Нагороду отримує учасник з найбільшим балансом після ефіру.</p></div>
+      <div class="bet-note"><b>Приклад</b><p>У номінації поставили 10000 фішок, з них 2000 — на переможця. Ти поставив на нього 200 — отримаєш 200 / 2000 × 10000 = <strong>1000 фішок</strong>.</p></div>
+      <div class="bet-note"><b>Lucky Gambler</b><p>Ставили всі охочі: гравці, адміни, тренери й друзі школи. Нагороду отримає учасник з найбільшим балансом після ефіру.</p></div>
     </div>
 
     <h3 class="rules-sub">Як рахується статистика</h3>
@@ -800,8 +800,8 @@ const POLLS = [
     text:'Висуваєш претендентів у кожній ком\'юніті номінації.',
     asks:['Претенденти','Коротко — чому'],
     results:`<h4>Підсумки</h4>
-      <p class="rs-lead">За результатами голосування гравців у кожній із шести ком'юніті номінацій обрано по п'ять претендентів. Хто вони, що зробили цього року і за що їх висунули — у шортлисті на сторінці претендентів.</p>
-      <div class="poll-actions"><a class="btn" href="nominees.html">Шортлист і всі претенденти →</a></div>`,
+      <p class="rs-lead">За результатами голосування гравців у кожній із шести ком'юніті номінацій обрано по п'ять претендентів — саме за них ішло ком'юніті голосування. Хто вони, що зробили цього року і за що їх висунули — на сторінці карток.</p>
+      <div class="poll-actions"><a class="btn" href="nominees.html">Претенденти кожної номінації →</a></div>`,
     form:[ { id:'nominees', type:'nominate', optional:false, title:'Кого висуваєш', hint:'Можна заповнити лише ті номінації, де маєш кандидата. Блог і Фолд року — посиланням на допис на нашому Discord-сервері, решта — вибором людини зі списку.', items:'INFORMAL' } ] },
   { id:'final', opens:'2026-11-24', closes:'2026-11-30', title:'Ком\'юніті голосування', engine:'own', bets:true,
     text:'Обираємо переможців ком\'юніті номінацій серед претендентів шортлисту — і ставимо фішки на тих, хто переможе.',
@@ -1000,7 +1000,7 @@ POLLS.forEach(p => { const t = todayNum(); p.status = TEST_RUN ? 'open' : t < da
 // після Nomination Week блок під номінаціями веде на ком'юніті голосування, а після нього — на підсумки
 (() => { const nom = POLLS.find(p => p.id === 'nominate'), fin = POLLS.find(p => p.id === 'final'), h = document.getElementById('inf-head'); if (!h || !nom || nom.status !== 'closed') return;
   if (fin.status === 'open') h.innerHTML = `<p><b>Ком'юніті голосування</b> — у кожній номінації п'ятеро претендентів за підсумками Nomination Week. Обери переможців і постав фішки на тих, хто переможе.</p><a class="btn vote-btn" href="#poll-final" data-poll="final">Проголосувати →</a>`;
-  else if (fin.status === 'closed') h.innerHTML = `<p><b>Голосування завершено.</b> Переможців ком'юніті номінацій оголосимо на ефірі ${dLabel(EVENT_DATE)}.</p><a class="btn vote-btn" href="nominees.html">Шортлист номінацій →</a>`;
+  else if (fin.status === 'closed') h.innerHTML = `<p><b>Голосування завершено.</b> Переможців ком'юніті номінацій оголосимо на ефірі ${dLabel(EVENT_DATE)}.</p><a class="btn vote-btn" href="nominees.html">Претенденти номінацій →</a>`;
   else h.innerHTML = `<p><b>Nomination Week завершено.</b> Ком'юніті голосування за переможців — з ${dLabel(fin.opens)}.</p><a class="btn vote-btn" href="nominees.html">Шортлист номінацій →</a>`; })();
 POLLS.forEach((p, i) => {
   const [cls, lbl] = p.kind === 'results' ? (p.status === 'soon' ? ['soon', 'Скоро'] : ['res', 'Результати']) : (p.status === 'closed' && p.results ? ['res', 'Результати'] : STATUS[p.status] || STATUS.soon);
@@ -1132,11 +1132,11 @@ if (SHOW_NOMINEES && groups.length) {
     <div class="sk-stats"><span><i class="sk w40"></i><i class="sk w70 tall"></i></span><span><i class="sk w40"></i><i class="sk w70 tall"></i></span><span><i class="sk w40"></i><i class="sk w70 tall"></i></span></div>
     <i class="sk w90 sk-fact"></i></div>`;
   $('#nominees-body').innerHTML = `<div class="locked">
-    <div class="locked-text"><p class="lead">${POLLS.find(p => p.id === 'nominate').status === 'closed' ? 'Шортлист кожної ком\'юніті номінації: п\'ятеро претендентів з повними картками. Нижче — усі гравці EVO і REVO, тренери та адмінсклад із результатами за рік.' : 'Гравці EVO і REVO, тренери та адмінсклад із їхніми результатами за рік. Після Nomination Week над списком з\'явиться шортлист кожної номінації.'}</p>
+    <div class="locked-text"><p class="lead">${POLLS.find(p => p.id === 'nominate').status === 'closed' ? 'П\'ятеро претендентів кожної ком\'юніті номінації з повними картками. Нижче — усі гравці EVO і REVO, тренери та адмінсклад із результатами за рік, оновленими на 30 листопада.' : 'Гравці EVO і REVO, тренери та адмінсклад із їхніми результатами за рік. Після Nomination Week над списком з\'явиться шортлист кожної номінації.'}</p>
       <div class="tier"><span class="tier-h">Колір обідка на картці — етап</span>
         <div class="tier-bar">${[['REVO', REVO_COLOR], ...STAGE_COLORS.map((c, i) => [STAGE_ROMAN[i], c])].map(([t, c]) => `<span style="--c:${c}"><i></i>${t}</span>`).join('')}</div>
         <span class="tier-roles"><span class="tier-admin" style="--c:${ADMIN_COLOR}"><i></i>Адмінсклад</span><span class="tier-admin" style="--c:${COACH_COLOR}"><i></i>Тренер</span></span></div>
-      <a class="btn" href="nominees.html">${POLLS.find(p => p.id === 'nominate').status === 'closed' ? 'Шортлист і всі претенденти →' : 'Усі претенденти і їхні результати →'}</a></div>
+      <a class="btn" href="nominees.html">${POLLS.find(p => p.id === 'nominate').status === 'closed' ? 'Претенденти і картки гравців →' : 'Усі претенденти і їхні результати →'}</a></div>
     <div class="deck" aria-hidden="true">${skel(REVO_COLOR)}${skel(STAGE_COLORS[4])}${skel(STAGE_COLORS[2])}</div>
   </div>`;
   $('#nominees .locked-text').prepend($('#nominees .kicker'), $('#nominees h2'));
