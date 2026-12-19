@@ -365,7 +365,7 @@ function renderShort() {
   let open = true; try { const v = localStorage.getItem('evo_sl_open'); if (v !== null) open = v === '1'; } catch (e) {}
   $('#sl').classList.toggle('closed', !open);
   $('#sl').innerHTML = `<div class="sl-head"><div><h2 id="sl-h">Претенденти номінацій</h2>
-      <p>${any ? 'П\'ятеро претендентів у кожній ком\'юніті номінації за підсумками Nomination Week — саме за них ішло ком\'юніті голосування. Хто вони, що зробили цього року і за що їх висунули. Переможців оголосимо на ефірі 22 грудня.'
+      <p>${any ? 'П\'ятеро претендентів у кожній ком\'юніті номінації за підсумками Nomination Week — саме за них ішло ком\'юніті голосування. Хто вони, що зробили цього року і за що їх висунули. Переможців оголосимо на ефірі 22 грудня о 17:00.'
         : 'Претендентів висувають учасники на Nomination Week, 16–22 листопада. Після неї шортлист кожної номінації з\'явиться тут.'}</p></div>
       <button type="button" class="sl-tog" aria-controls="sl" aria-expanded="${open}"><span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></div>
     ${DEMO ? '<div class="sl-demo"><b>Приклад</b>Претенденти тут вигадані — це лише вигляд блоку. Справжній шортлист з\'явиться після Nomination Week.</div>' : ''}
